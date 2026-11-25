@@ -6,7 +6,7 @@ import textwrap
 from pathlib import Path
 from typing import Any
 
-from lib.config import ROOT_DIR, load_settings, load_storyboard
+from lib.config import ROOT_DIR, get_project_paths, load_settings, load_storyboard
 from lib.logging import get_logger
 from pipeline.timing import ShotTiming, compute_timing_plan
 
@@ -108,9 +108,10 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     return srt_path, ass_path
 
 
-def run_subtitles() -> tuple[Path, Path]:
+def run_subtitles(storyboard_path: Path | None = None) -> tuple[Path, Path]:
     """Generate subtitle files from current storyboard and measured narration timings."""
     settings = load_settings()
-    storyboard = load_storyboard()
-    timings, _ = compute_timing_plan(storyboard, settings)
-    return generate_subtitle_files(storyboard, timings, settings)
+    storyboard = load_storyboard(storyboard_path)
+    paths = get_project_paths(storyboard_path, title=storyboard["title"])
+    timings, _ = compute_timing_plan(storyboard, settings, narration_dir=paths.narration_dir)
+    return generate_subtitle_files(storyboard, timings, settings, output_dir=paths.subtitles_dir)

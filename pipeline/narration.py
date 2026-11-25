@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Any
 
 from lib.caching import CacheManager
-from lib.config import ROOT_DIR, load_settings, load_storyboard, save_storyboard
+from lib.config import ROOT_DIR, get_project_paths, load_settings, load_storyboard, save_storyboard
 from lib.logging import get_logger, log_run
 from lib.media import run_ffmpeg
 from pipeline.subtitles import generate_subtitle_files
@@ -17,17 +17,32 @@ from providers import tts
 logger = get_logger()
 
 
-def compare_voices_on_shot_1(force: bool = False) -> list[dict[str, Any]]:
+def _resolve_voice(storyboard: dict[str, Any], settings: dict[str, Any]) -> str:
+    gem_cfg = settings["providers"]["gemini"]
+    narrator_voice = storyboard.get("config", {}).get("narrator_voice")
+    if narrator_voice == "male":
+        return gem_cfg.get("tts_male_voice", "Charon")
+    return gem_cfg["tts_selected_voice"]
+
+
+def compare_voices_on_shot_1(
+    force: bool = False,
+    *,
+    storyboard_path: Path | None = None,
+) -> list[dict[str, Any]]:
     """Generate Shot 1 voice samples for candidate voices to compare naturalness."""
     settings = load_settings()
-    storyboard = load_storyboard()
+    storyboard = load_storyboard(storyboard_path)
+    paths = get_project_paths(storyboard_path, title=storyboard["title"])
+    paths.ensure_dirs()
     shot1 = storyboard["shots"][0]
     gem_cfg = settings["providers"]["gemini"]
     model = gem_cfg["tts_model"]
+    fallback_model = gem_cfg.get("fallback_tts_model", model)
     style_inst = gem_cfg.get("tts_style_instruction")
     voices = gem_cfg.get("tts_voice_candidates", ["Aoede", "Kore", "Leda"])
 
-    out_dir = ROOT_DIR / "assets" / "narration" / "voice_samples"
+    out_dir = paths.narration_dir / "voice_samples"
     out_dir.mkdir(parents=True, exist_ok=True)
     results: list[dict[str, Any]] = []
 
@@ -43,6 +58,7 @@ def compare_voices_on_shot_1(force: bool = False) -> list[dict[str, Any]]:
             out_path,
             voice_name=voice,
             model=model,
+            fallback_model=fallback_model,
             style_instruction=style_inst,
         )
         log_run(
@@ -69,19 +85,23 @@ def compare_voices_on_shot_1(force: bool = False) -> list[dict[str, Any]]:
 
 def run_narration(
     *,
+    storyboard_path: Path | None = None,
     shot_filter: int | None = None,
     force: bool = False,
 ) -> dict[str, Any]:
     """Generate Amharic narration WAVs for all (or one) shot(s) with content-hash caching."""
     settings = load_settings()
-    storyboard = load_storyboard()
-    cache = CacheManager()
+    storyboard = load_storyboard(storyboard_path)
+    paths = get_project_paths(storyboard_path, title=storyboard["title"])
+    paths.ensure_dirs()
+    cache = CacheManager(cache_dir=paths.cache_dir)
     gem_cfg = settings["providers"]["gemini"]
     model = gem_cfg["tts_model"]
-    voice = gem_cfg["tts_selected_voice"]
+    fallback_model = gem_cfg.get("fallback_tts_model", model)
+    voice = _resolve_voice(storyboard, settings)
     style_inst = gem_cfg.get("tts_style_instruction")
 
-    n_dir = ROOT_DIR / "assets" / "narration"
+    n_dir = paths.narration_dir
     n_dir.mkdir(parents=True, exist_ok=True)
     statuses: dict[int, str] = {}
 
@@ -120,6 +140,7 @@ def run_narration(
                 out_path,
                 voice_name=voice,
                 model=model,
+                fallback_model=fallback_model,
                 style_instruction=style_inst,
             )
             shot["measured_narration_duration"] = round(res.duration_seconds, 3)
@@ -160,19 +181,21 @@ def run_narration(
             statuses[sid] = "FAILED"
             raise
 
-    save_storyboard(storyboard)
+    save_storyboard(storyboard, storyboard_path)
     return {"statuses": statuses}
 
 
-def build_radio_cut() -> Path:
+def build_radio_cut(*, storyboard_path: Path | None = None) -> Path:
     """Build black-background audio + subtitle prototype (radio cut) for Test 1."""
     settings = load_settings()
-    storyboard = load_storyboard()
-    timings, report = compute_timing_plan(storyboard, settings)
-    save_storyboard(storyboard)
-    _, ass_path = generate_subtitle_files(storyboard, timings, settings)
+    storyboard = load_storyboard(storyboard_path)
+    paths = get_project_paths(storyboard_path, title=storyboard["title"])
+    paths.ensure_dirs()
+    timings, report = compute_timing_plan(storyboard, settings, narration_dir=paths.narration_dir)
+    save_storyboard(storyboard, storyboard_path)
+    _, ass_path = generate_subtitle_files(storyboard, timings, settings, output_dir=paths.subtitles_dir)
 
-    out_dir = ROOT_DIR / "outputs" / "previews"
+    out_dir = paths.previews_dir
     out_dir.mkdir(parents=True, exist_ok=True)
     radio_path = out_dir / "radio_cut.mp4"
 

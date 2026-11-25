@@ -7,18 +7,25 @@ import time
 from pathlib import Path
 
 from lib.caching import CacheManager
-from lib.config import ROOT_DIR, load_settings, load_storyboard
+from lib.config import ROOT_DIR, get_project_paths, load_settings, load_storyboard
 from lib.logging import get_logger, log_run
 from providers.music import CANDIDATE_SCALES, generate_procedural_candidate
 
 logger = get_logger()
 
 
-def run_music(*, force: bool = False, selected_candidate: int = 1) -> Path:
+def run_music(
+    *,
+    storyboard_path: Path | None = None,
+    force: bool = False,
+    selected_candidate: int = 1,
+) -> Path:
     """Generate 3 original instrumental music candidates and select the primary score."""
     settings = load_settings()
-    storyboard = load_storyboard()
-    music_dir = ROOT_DIR / "assets" / "music"
+    storyboard = load_storyboard(storyboard_path)
+    paths = get_project_paths(storyboard_path, title=storyboard["title"])
+    paths.ensure_dirs()
+    music_dir = paths.music_dir
     music_dir.mkdir(parents=True, exist_ok=True)
     score_path = music_dir / "score.wav"
 
@@ -28,7 +35,7 @@ def run_music(*, force: bool = False, selected_candidate: int = 1) -> Path:
         logger.info("USING ACE-Step score: %s", ace_step_path.name)
         return score_path
 
-    cache = CacheManager()
+    cache = CacheManager(cache_dir=paths.cache_dir)
     max_dur = float(storyboard["config"]["max_duration_seconds"]) + 2.0
 
     candidates: list[Path] = []

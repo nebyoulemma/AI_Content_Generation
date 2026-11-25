@@ -10,6 +10,7 @@ providers:
       - "Kore"
       - "Leda"
     tts_selected_voice: "Aoede"
+    tts_male_voice: "Charon"
     tts_style_instruction: "Speak in a calm, warm, unhurried, reflective, intimate motherly tone in clear natural Amharic."
   cloudflare:
     # Preferred: @cf/black-forest-labs/flux-2-klein-4b or @cf/black-forest-labs/flux-1-schnell

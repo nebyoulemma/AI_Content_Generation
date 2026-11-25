@@ -11,6 +11,7 @@ param(
     [Parameter(Position = 0)]
     [ValidateSet("setup", "validate", "smoke-test", "compare-voices", "narration", "radio-cut", "keyframes", "shots", "music", "film", "shot", "report", "clean-cache", "test", "help")]
     [string]$Command = "help",
+    [string]$Storyboard = "",
     [int]$Shot = 0,
     [switch]$Force,
     [switch]$Draft
@@ -42,6 +43,7 @@ if ($Command -eq "test") {
 }
 
 $extra = @()
+if ($Storyboard -ne "") { $extra += "--storyboard", $Storyboard }
 if ($Shot -gt 0) { $extra += "--shot", $Shot }
 if ($Force) { $extra += "--force" }
 if ($Draft) { $extra += "--draft" }

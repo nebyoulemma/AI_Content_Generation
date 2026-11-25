@@ -1,0 +1,151 @@
+{
+  "project_slug": "storyboard-1",
+  "total_logged_calls": 72,
+  "calls_by_stage": {
+    "smoke_test": 2,
+    "narration_voice_compare": 3,
+    "narration": 19,
+    "character_reference": 4,
+    "keyframes": 18,
+    "shots": 18,
+    "music": 6,
+    "assemble": 2
+  },
+  "calls_by_status": {
+    "OK": 2,
+    "GENERATED": 44,
+    "FAILED": 2,
+    "FALLBACK": 24
+  },
+  "total_measured_latency_seconds": 983.936,
+  "timing_report": {
+    "valid": true,
+    "message": "Total duration 78.00s is valid (60-90s).",
+    "total_narration_seconds": 47.34,
+    "total_shots_seconds": 74.997,
+    "end_card_seconds": 3.0,
+    "total_film_seconds": 77.997,
+    "bounds": {
+      "min": 60.0,
+      "max": 90.0
+    },
+    "shots": [
+      {
+        "id": 1,
+        "title": "Entoto Dawn",
+        "start": 0.0,
+        "end": 8.643,
+        "narration_duration": 5.57,
+        "visual_padding": 3.073,
+        "shot_duration": 8.643
+      },
+      {
+        "id": 2,
+        "title": "First Coffee",
+        "start": 8.643,
+        "end": 16.556,
+        "narration_duration": 4.84,
+        "visual_padding": 3.073,
+        "shot_duration": 7.913
+      },
+      {
+        "id": 3,
+        "title": "Morning Footsteps",
+        "start": 16.556,
+        "end": 24.249,
+        "narration_duration": 4.62,
+        "visual_padding": 3.073,
+        "shot_duration": 7.693
+      },
+      {
+        "id": 4,
+        "title": "Midday Pulse",
+        "start": 24.249,
+        "end": 33.632,
+        "narration_duration": 6.31,
+        "visual_padding": 3.073,
+        "shot_duration": 9.383
+      },
+      {
+        "id": 5,
+        "title": "Colors of the Market",
+        "start": 33.632,
+        "end": 40.875,
+        "narration_duration": 4.17,
+        "visual_padding": 3.073,
+        "shot_duration": 7.243
+      },
+      {
+        "id": 6,
+        "title": "Afternoon Shade",
+        "start": 40.875,
+        "end": 49.008,
+        "narration_duration": 5.06,
+        "visual_padding": 3.073,
+        "shot_duration": 8.133
+      },
+      {
+        "id": 7,
+        "title": "Golden Hills",
+        "start": 49.008,
+        "end": 57.491,
+        "narration_duration": 5.41,
+        "visual_padding": 3.073,
+        "shot_duration": 8.483
+      },
+      {
+        "id": 8,
+        "title": "Dusk Windows",
+        "start": 57.491,
+        "end": 66.374,
+        "narration_duration": 5.81,
+        "visual_padding": 3.073,
+        "shot_duration": 8.883
+      },
+      {
+        "id": 9,
+        "title": "City of Memory",
+        "start": 66.374,
+        "end": 74.997,
+        "narration_duration": 5.55,
+        "visual_padding": 3.073,
+        "shot_duration": 8.623
+      }
+    ]
+  },
+  "export_validation": {
+    "valid": true,
+    "vertical": {
+      "valid": true,
+      "path": "C:\\Users\\hp\\Desktop\\Random-Stuff\\SD\\tenx\\AI-content-generation\\outputs\\projects\\storyboard-1\\vertical\\addis_ababa_a_day_in_the_city_vertical.mp4",
+      "duration_seconds": 78.0,
+      "width": 1080,
+      "height": 1920,
+      "fps": null,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "audio_sample_rate": 44100,
+      "integrated_lufs": -14.39,
+      "true_peak_dbtp": -1.0,
+      "subtitles_present": true,
+      "end_card_present": true,
+      "errors": []
+    },
+    "horizontal": {
+      "valid": true,
+      "path": "C:\\Users\\hp\\Desktop\\Random-Stuff\\SD\\tenx\\AI-content-generation\\outputs\\projects\\storyboard-1\\horizontal\\addis_ababa_a_day_in_the_city_horizontal.mp4",
+      "duration_seconds": 78.0,
+      "width": 1920,
+      "height": 1080,
+      "fps": null,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "audio_sample_rate": 44100,
+      "integrated_lufs": -14.39,
+      "true_peak_dbtp": -1.0,
+      "subtitles_present": true,
+      "end_card_present": true,
+      "errors": []
+    }
+  }
+}

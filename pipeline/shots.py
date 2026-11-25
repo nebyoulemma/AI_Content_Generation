@@ -5,8 +5,10 @@ from __future__ import annotations
 import shutil
 import time
 
+from pathlib import Path
+
 from lib.caching import CacheManager, compute_file_hash
-from lib.config import ROOT_DIR, load_settings, load_storyboard, save_storyboard
+from lib.config import ROOT_DIR, get_project_paths, load_settings, load_storyboard, save_storyboard
 from lib.logging import get_logger, log_run
 from pipeline.timing import compute_timing_plan
 from providers.video import render_ken_burns_shot, validate_wan_clip
@@ -16,24 +18,29 @@ logger = get_logger()
 
 def run_shots(
     *,
+    storyboard_path: Path | None = None,
     shot_filter: int | None = None,
     force: bool = False,
     draft: bool = False,
 ) -> dict[int, str]:
     """Render moving video clips for all 9 shots with content-hash caching."""
     settings = load_settings()
-    storyboard = load_storyboard()
-    timings, _ = compute_timing_plan(storyboard, settings, use_targets_if_missing=True)
+    storyboard = load_storyboard(storyboard_path)
+    paths = get_project_paths(storyboard_path, title=storyboard["title"])
+    paths.ensure_dirs()
+    timings, _ = compute_timing_plan(
+        storyboard, settings, narration_dir=paths.narration_dir, use_targets_if_missing=True
+    )
 
     vid_cfg = settings["video"]
     width = 540 if draft else int(vid_cfg["width"])
     height = 960 if draft else int(vid_cfg["height"])
     fps = int(vid_cfg["fps"])
 
-    kf_dir = ROOT_DIR / "assets" / "keyframes"
-    shots_dir = ROOT_DIR / "assets" / "shots"
+    kf_dir = paths.keyframes_dir
+    shots_dir = paths.shots_dir
     shots_dir.mkdir(parents=True, exist_ok=True)
-    cache = CacheManager()
+    cache = CacheManager(cache_dir=paths.cache_dir)
     statuses: dict[int, str] = {}
 
     for shot, timing in zip(storyboard["shots"], timings):
@@ -108,5 +115,5 @@ def run_shots(
         logger.info("GENERATED Ken Burns shot %d (%.2fs, preset=%s)", sid, timing.shot_duration, preset)
         statuses[sid] = "GENERATED"
 
-    save_storyboard(storyboard)
+    save_storyboard(storyboard, storyboard_path)
     return statuses

@@ -6,17 +6,24 @@ from pathlib import Path
 from typing import Any
 
 from lib.caching import CacheManager, compute_file_hash
-from lib.config import ROOT_DIR, load_settings, load_storyboard, save_storyboard
+from lib.config import ROOT_DIR, ProjectPaths, get_project_paths, load_settings, load_storyboard, save_storyboard
 from lib.logging import get_logger, log_run
 from providers import image as image_provider
 
 logger = get_logger()
 
 
-def generate_character_references(*, force: bool = False) -> Path:
+def generate_character_references(
+    *,
+    force: bool = False,
+    storyboard: dict[str, Any] | None = None,
+    paths: ProjectPaths | None = None,
+) -> Path:
     """Generate character reference candidates and select/return the approved reference."""
     settings = load_settings()
-    storyboard = load_storyboard()
+    sb = storyboard or load_storyboard()
+    p = paths or get_project_paths(title=sb["title"])
+    p.ensure_dirs()
     cf_cfg = settings["providers"]["cloudflare"]
     model = cf_cfg["image_model"]
     fallback_model = cf_cfg.get("fallback_image_model", model)
@@ -25,7 +32,7 @@ def generate_character_references(*, force: bool = False) -> Path:
     num_steps = int(cf_cfg["num_steps"])
     n_candidates = int(cf_cfg.get("character_candidates", 4))
 
-    char_dir = ROOT_DIR / "assets" / "character"
+    char_dir = p.character_dir
     char_dir.mkdir(parents=True, exist_ok=True)
     approved_path = char_dir / "approved_reference.png"
 
@@ -33,11 +40,11 @@ def generate_character_references(*, force: bool = False) -> Path:
         logger.info("CACHED approved character reference: %s", approved_path.name)
         return approved_path
 
-    cache = CacheManager()
+    cache = CacheManager(cache_dir=p.cache_dir)
     base_prompt = (
-        f"Character reference sheet portrait of {storyboard['character_description']} "
+        f"Character reference sheet portrait of {sb['character_description']} "
         f"Standing calmly in soft natural morning light, centered, neutral background, no text. "
-        f"{storyboard['style_block']}"
+        f"{sb['style_block']}"
     )
 
     candidate_paths: list[Path] = []
@@ -106,12 +113,15 @@ def generate_character_references(*, force: bool = False) -> Path:
 
 def run_keyframes(
     *,
+    storyboard_path: Path | None = None,
     shot_filter: int | None = None,
     force: bool = False,
 ) -> dict[int, str]:
     """Generate all 9 (or a single) cinematic keyframe(s) with content-hash caching."""
     settings = load_settings()
-    storyboard = load_storyboard()
+    storyboard = load_storyboard(storyboard_path)
+    paths = get_project_paths(storyboard_path, title=storyboard["title"])
+    paths.ensure_dirs()
     cf_cfg = settings["providers"]["cloudflare"]
     model = cf_cfg["image_model"]
     fallback_model = cf_cfg.get("fallback_image_model", model)
@@ -119,12 +129,17 @@ def run_keyframes(
     height = int(cf_cfg["height"])
     num_steps = int(cf_cfg["num_steps"])
 
-    ref_path = generate_character_references(force=False)
-    ref_hash = compute_file_hash(ref_path)
+    use_char_ref = storyboard.get("config", {}).get("use_character_reference", True)
+    if use_char_ref:
+        ref_path: Path | None = generate_character_references(force=False, storyboard=storyboard, paths=paths)
+        ref_hash = compute_file_hash(ref_path)
+    else:
+        ref_path = None
+        ref_hash = "NONE"
 
-    kf_dir = ROOT_DIR / "assets" / "keyframes"
+    kf_dir = paths.keyframes_dir
     kf_dir.mkdir(parents=True, exist_ok=True)
-    cache = CacheManager()
+    cache = CacheManager(cache_dir=paths.cache_dir)
     statuses: dict[int, str] = {}
 
     for shot in storyboard["shots"]:
@@ -211,5 +226,5 @@ def run_keyframes(
             statuses[sid] = "FAILED"
             raise
 
-    save_storyboard(storyboard)
+    save_storyboard(storyboard, storyboard_path)
     return statuses

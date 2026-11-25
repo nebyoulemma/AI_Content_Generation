@@ -1,0 +1,35 @@
+{
+  "valid": true,
+  "vertical": {
+    "valid": true,
+    "path": "C:\\Users\\hp\\Desktop\\Random-Stuff\\SD\\tenx\\AI-content-generation\\outputs\\projects\\storyboard-1\\vertical\\addis_ababa_a_day_in_the_city_vertical.mp4",
+    "duration_seconds": 78.0,
+    "width": 1080,
+    "height": 1920,
+    "fps": null,
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "audio_sample_rate": 44100,
+    "integrated_lufs": -14.39,
+    "true_peak_dbtp": -1.0,
+    "subtitles_present": true,
+    "end_card_present": true,
+    "errors": []
+  },
+  "horizontal": {
+    "valid": true,
+    "path": "C:\\Users\\hp\\Desktop\\Random-Stuff\\SD\\tenx\\AI-content-generation\\outputs\\projects\\storyboard-1\\horizontal\\addis_ababa_a_day_in_the_city_horizontal.mp4",
+    "duration_seconds": 78.0,
+    "width": 1920,
+    "height": 1080,
+    "fps": null,
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "audio_sample_rate": 44100,
+    "integrated_lufs": -14.39,
+    "true_peak_dbtp": -1.0,
+    "subtitles_present": true,
+    "end_card_present": true,
+    "errors": []
+  }
+}

@@ -7,7 +7,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from lib.config import ROOT_DIR, load_settings, load_storyboard, save_storyboard
+from lib.config import ROOT_DIR, get_project_paths, load_settings, load_storyboard, save_storyboard
 from lib.logging import get_logger
 from lib.media import measure_audio_duration
 from lib.validation import validate_runtime_budget
@@ -139,15 +139,17 @@ def compute_timing_plan(
     return timings, report
 
 
-def run_timing(*, write_report: bool = True) -> dict[str, Any]:
+def run_timing(*, storyboard_path: Path | None = None, write_report: bool = True) -> dict[str, Any]:
     """Compute, persist, and validate the film timing report."""
     settings = load_settings()
-    storyboard = load_storyboard()
-    _, report = compute_timing_plan(storyboard, settings)
-    save_storyboard(storyboard)
+    storyboard = load_storyboard(storyboard_path)
+    paths = get_project_paths(storyboard_path, title=storyboard["title"])
+    paths.ensure_dirs()
+    _, report = compute_timing_plan(storyboard, settings, narration_dir=paths.narration_dir)
+    save_storyboard(storyboard, storyboard_path)
 
     if write_report:
-        report_path = ROOT_DIR / "reports" / "timing-report.json"
+        report_path = paths.reports_dir / "timing-report.json"
         report_path.parent.mkdir(parents=True, exist_ok=True)
         with report_path.open("w", encoding="utf-8") as f:
             json.dump(report, f, indent=2)

@@ -1,0 +1,23 @@
+[Script Info]
+Title: A Mother's Journey
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Arial,44,&H00F8F6F0,&H000000FF,&H00141414,&H80000000,0,0,0,0,100,100,0,0,1,2.5,1.0,2,80,80,140,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.15,0:00:05.72,Default,,0,0,0,,Before the day wakes… Addis Ababa stirs\Nin eucalyptus mist.
+Dialogue: 0,0:00:08.79,0:00:13.63,Default,,0,0,0,,As morning coffee brews… the city slowly\Nbreathes to life.
+Dialogue: 0,0:00:16.71,0:00:21.33,Default,,0,0,0,,Along the quiet streets… today's hope\Nbegins step by step.
+Dialogue: 0,0:00:24.40,0:00:30.71,Default,,0,0,0,,As midday arrives… her avenues fill with\Nvoice and motion.
+Dialogue: 0,0:00:33.78,0:00:37.95,Default,,0,0,0,,Inside the market… the daily toil of\Nthousands meets.
+Dialogue: 0,0:00:41.02,0:00:46.08,Default,,0,0,0,,Though the sun burns bright… her shade\Nalways offers rest.
+Dialogue: 0,0:00:49.16,0:00:54.57,Default,,0,0,0,,As the sun dips low… her hills bathe in\Ngolden light.
+Dialogue: 0,0:00:57.64,0:01:03.45,Default,,0,0,0,,When dusk settles in… warm home lights\Nglow across every neighborhood.
+Dialogue: 0,0:01:06.52,0:01:12.07,Default,,0,0,0,,Oh, Addis Ababa… yesterday and today,\Nyou are home to us all.

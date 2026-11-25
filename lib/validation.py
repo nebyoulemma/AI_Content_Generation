@@ -102,7 +102,7 @@ def validate_storyboard(
 
     warnings: list[str] = []
     variant = cfg.get("shot_9_address_variant")
-    if variant not in ("male", "female", "neutral"):
+    if variant is not None and variant not in ("male", "female", "neutral"):
         raise StoryboardValidationError(f"Invalid shot_9_address_variant: {variant}")
 
     return warnings

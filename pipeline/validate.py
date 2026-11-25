@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
+from pathlib import Path
 from typing import Any
 
-from lib.config import ensure_project_dirs, get_credential_status, load_settings, load_storyboard
+from lib.config import ensure_project_dirs, get_credential_status, get_project_paths, load_settings, load_storyboard
 from lib.logging import get_logger
 from lib.media import check_ffmpeg_capabilities
 from lib.validation import StoryboardValidationError, validate_storyboard
@@ -12,11 +13,13 @@ from lib.validation import StoryboardValidationError, validate_storyboard
 logger = get_logger()
 
 
-def run_validate() -> dict[str, Any]:
+def run_validate(storyboard_path: Path | None = None) -> dict[str, Any]:
     """Validate project directories, storyboard schema, credentials, and FFmpeg."""
     ensure_project_dirs()
     settings = load_settings()
-    storyboard = load_storyboard()
+    storyboard = load_storyboard(storyboard_path)
+    paths = get_project_paths(storyboard_path, title=storyboard["title"])
+    paths.ensure_dirs()
 
     try:
         warnings = validate_storyboard(storyboard)
@@ -41,8 +44,11 @@ def run_validate() -> dict[str, Any]:
 
     return {
         "storyboard_valid": True,
+        "storyboard_path": str(paths.storyboard_path),
+        "project_slug": paths.slug,
         "shot_count": len(storyboard["shots"]),
-        "shot_9_address_variant": storyboard["config"]["shot_9_address_variant"],
+        "shot_9_address_variant": storyboard["config"].get("shot_9_address_variant"),
+        "narrator_voice": storyboard["config"].get("narrator_voice"),
         "credentials": {
             "gemini_api_key": creds.gemini_api_key,
             "cf_account_id": creds.cf_account_id,

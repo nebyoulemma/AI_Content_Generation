@@ -1,0 +1,227 @@
+{
+  "title": "Addis Ababa: A Day in the City",
+  "working_title": "The Heritage Short",
+  "character_description": "A lived-in, poetic portrait of Addis Ababa itself—its highland mist, eucalyptus-lined neighborhoods, bustling mid-day markets, and golden-hour hills—observed through a warm, reflective male voice.",
+  "style_block": "Warm natural light, soft 35mm film grain, muted earthy palette with warm ochre, eucalyptus green, and terracotta accents, shallow depth of field, intimate documentary feel, Addis Ababa, photorealistic.",
+  "music_direction": "Warm, gentle, grounded instrumental score. Subtle Ethiopian-inspired pentatonic texture with soft krar-like acoustic plucking, warm low strings, sparse arrangement, no vocals, no strong lead melody, slow and reflective. Gradually builds warmth toward evening.",
+  "config": {
+    "narrator_voice": "male",
+    "use_character_reference": false,
+    "min_duration_seconds": 60,
+    "max_duration_seconds": 90,
+    "preferred_min_seconds": 75,
+    "preferred_max_seconds": 85,
+    "end_card_seconds": 3.0,
+    "end_card_text": "Made with AI",
+    "narration_speed_limit": 1.08
+  },
+  "script_history": [
+    {
+      "shot_id": 0,
+      "timestamp": "2026-11-25T23:00:00+03:00",
+      "original_am": "N/A",
+      "revised_am": "Full 9-shot city portrait drafted for male narrator with matched Amharic/English pacing.",
+      "reason": "Shifted protagonist to Addis Ababa across morning, afternoon, and evening with a reflective male narrator."
+    }
+  ],
+  "shots": [
+    {
+      "id": 1,
+      "act": 1,
+      "title": "Entoto Dawn",
+      "reason": "Establish the cool, quiet highland morning over Addis Ababa before the city wakes.",
+      "visual_description": "Wide shot of early morning mist drifting through eucalyptus trees on the hills overlooking Addis Ababa.",
+      "image_prompt": "Wide vertical shot of early morning mist drifting through tall eucalyptus trees on the hills overlooking Addis Ababa at dawn, soft pale golden sunrise light breaking over distant rooftops, cool morning atmosphere, centered composition, no text.",
+      "motion_prompt": "Very slow, gentle pan right across the misty eucalyptus hillside.",
+      "narration_am": "ቀኑ ገና ሳይነጋ… አዲስ አበባ በባሕር ዛፍ ሽታ ትነቃለች።",
+      "subtitle_en": "Before the day wakes… Addis Ababa stirs in eucalyptus mist.",
+      "target_duration": 8.0,
+      "measured_narration_duration": 5.57,
+      "final_shot_duration": 8.643,
+      "seed": 204101,
+      "music_cue": "Soft sparse acoustic plucking, quiet dawn air",
+      "status": "motion_ready",
+      "generation_metadata": {
+        "ken_burns_preset": "pan_right_gentle",
+        "keyframe_model": "@cf/black-forest-labs/flux-2-klein-4b",
+        "keyframe_seed": 204101
+      }
+    },
+    {
+      "id": 2,
+      "act": 1,
+      "title": "First Coffee",
+      "reason": "Capture the intimate morning ritual and warmth found in every Addis neighborhood.",
+      "visual_description": "Close-up of steam rising from a traditional jebena and small ceramic coffee cups on a wooden table in morning light.",
+      "image_prompt": "Close-up vertical shot of steam rising from a black clay Ethiopian jebena coffee pot beside small porcelain sini cups on a weathered wooden table at a neighborhood café in Addis Ababa, soft golden morning sunlight hitting the steam, shallow depth of field, centered framing, no text.",
+      "motion_prompt": "Slow, gentle zoom-in toward the rising steam and coffee cups.",
+      "narration_am": "የጠዋቱ ቡና ሲፈላ… ከተማዋ በዝግታ ሕይወት ትዘራለች።",
+      "subtitle_en": "As morning coffee brews… the city slowly breathes to life.",
+      "target_duration": 8.0,
+      "measured_narration_duration": 4.84,
+      "final_shot_duration": 7.913,
+      "seed": 204102,
+      "music_cue": "Warm low string note enters softly",
+      "status": "motion_ready",
+      "generation_metadata": {
+        "ken_burns_preset": "slow_zoom_in",
+        "keyframe_model": "@cf/black-forest-labs/flux-2-klein-4b",
+        "keyframe_seed": 204102
+      }
+    },
+    {
+      "id": 3,
+      "act": 1,
+      "title": "Morning Footsteps",
+      "reason": "Show the peaceful transition from quiet residential streets into the rhythm of the workday.",
+      "visual_description": "Medium-wide shot of early commuters walking down a quiet cobblestone neighborhood street bathed in soft morning light.",
+      "image_prompt": "Medium-wide vertical shot of a quiet cobblestone neighborhood street in Addis Ababa at sunrise, warm ochre walls, distant pedestrians walking calmly in soft golden morning light, long gentle shadows, documentary style, centered composition, no text.",
+      "motion_prompt": "Gentle upward tilt revealing the warm morning sky above the street.",
+      "narration_am": "በጸጥታው ጎዳና ላይ… የዕለቱ ተስፋ በእርምጃ ይጀምራል።",
+      "subtitle_en": "Along the quiet streets… today's hope begins step by step.",
+      "target_duration": 8.5,
+      "measured_narration_duration": 4.62,
+      "final_shot_duration": 7.693,
+      "seed": 204103,
+      "music_cue": "Ethiopian pentatonic motif softly blooms",
+      "status": "motion_ready",
+      "generation_metadata": {
+        "ken_burns_preset": "pan_up_subtle",
+        "keyframe_model": "@cf/black-forest-labs/flux-2-klein-4b",
+        "keyframe_seed": 204103
+      }
+    },
+    {
+      "id": 4,
+      "act": 2,
+      "title": "Midday Pulse",
+      "reason": "Contrast the quiet dawn with the vibrant midday movement of blue taxis and busy avenues.",
+      "visual_description": "Low-angle street shot of iconic blue-and-white minibuses and bustling pedestrian life on an Addis Ababa avenue.",
+      "image_prompt": "Low-angle vertical street shot of iconic blue and white minibus taxis moving along a lively Addis Ababa avenue under bright midday sun, warm sunlit buildings, energetic yet grounded city atmosphere, shallow depth of field, centered framing, no text.",
+      "motion_prompt": "Slow steady zoom-out capturing the scale and movement of the avenue.",
+      "narration_am": "ቀኑ ሲገፋ… ጎዳናዎቿ በድምፅና በእንቅስቃሴ ይሞላሉ።",
+      "subtitle_en": "As midday arrives… her avenues fill with voice and motion.",
+      "target_duration": 8.5,
+      "measured_narration_duration": 6.31,
+      "final_shot_duration": 9.383,
+      "seed": 204104,
+      "music_cue": "Steady warm pulse, restrained rhythmic strings",
+      "status": "motion_ready",
+      "generation_metadata": {
+        "ken_burns_preset": "slow_zoom_out",
+        "keyframe_model": "@cf/black-forest-labs/flux-2-klein-4b",
+        "keyframe_seed": 204104
+      }
+    },
+    {
+      "id": 5,
+      "act": 2,
+      "title": "Colors of the Market",
+      "reason": "Highlight the sensory richness and everyday trade at the heart of the city.",
+      "visual_description": "Insert close-up of vibrant woven baskets filled with red berbere spice, fresh produce, and grains at an open market.",
+      "image_prompt": "Insert close-up vertical shot of traditional woven Ethiopian baskets filled with deep red berbere spice, golden grains, and fresh produce at an outdoor Addis Ababa market, warm afternoon sunlight, rich earthy textures, shallow depth of field, centered composition, no text.",
+      "motion_prompt": "Slow gentle zoom-in on the rich textures and colors of the market baskets.",
+      "narration_am": "በገበያው መሐል… የብዙ ሺህ ሰዎች ጥረት ይገናኛል።",
+      "subtitle_en": "Inside the market… the daily toil of thousands meets.",
+      "target_duration": 8.5,
+      "measured_narration_duration": 4.17,
+      "final_shot_duration": 7.243,
+      "seed": 204105,
+      "music_cue": "Warm acoustic texture, steady momentum",
+      "status": "motion_ready",
+      "generation_metadata": {
+        "ken_burns_preset": "slow_zoom_in",
+        "keyframe_model": "@cf/black-forest-labs/flux-2-klein-4b",
+        "keyframe_seed": 204105
+      }
+    },
+    {
+      "id": 6,
+      "act": 2,
+      "title": "Afternoon Shade",
+      "reason": "Show how the city holds quiet pockets of rest amid the afternoon heat.",
+      "visual_description": "Medium shot of dappled afternoon sunlight falling through old jacaranda and acacia trees onto a quiet stone courtyard.",
+      "image_prompt": "Medium vertical shot of dappled afternoon sunlight filtering through lush green trees onto a quiet weathered stone walkway in Addis Ababa, warm ochre architecture in soft focus, peaceful midday pause, centered framing, no text.",
+      "motion_prompt": "Very gentle horizontal drift left across the dappled light and shade.",
+      "narration_am": "ፀሐዩ ቢበረታም… በጥላዋ ስር ሁሌም እረፍት አለ።",
+      "subtitle_en": "Though the sun burns bright… her shade always offers rest.",
+      "target_duration": 8.0,
+      "measured_narration_duration": 5.06,
+      "final_shot_duration": 8.133,
+      "seed": 204106,
+      "music_cue": "Sparse reflective pause, soft harmonic sustain",
+      "status": "motion_ready",
+      "generation_metadata": {
+        "ken_burns_preset": "pan_left_gentle",
+        "keyframe_model": "@cf/black-forest-labs/flux-2-klein-4b",
+        "keyframe_seed": 204106
+      }
+    },
+    {
+      "id": 7,
+      "act": 3,
+      "title": "Golden Hills",
+      "reason": "Mark the emotional shift as late-afternoon amber light washes over the city.",
+      "visual_description": "Wide shot of golden-hour light illuminating layered neighborhoods and church domes across the hills of Addis Ababa.",
+      "image_prompt": "Wide vertical shot at golden hour looking across the rolling hills and neighborhoods of Addis Ababa, warm amber sunset light glowing against earthen rooftops and distant trees, soft atmospheric haze, centered composition, no text.",
+      "motion_prompt": "Slow gentle zoom-in toward the warm horizon.",
+      "narration_am": "ፀሐይ ስትጠልቅ… ተራሮቿ በወርቃማ ብርሃን ይታጠባሉ።",
+      "subtitle_en": "As the sun dips low… her hills bathe in golden light.",
+      "target_duration": 8.5,
+      "measured_narration_duration": 5.41,
+      "final_shot_duration": 8.483,
+      "seed": 204107,
+      "music_cue": "Warm strings swell gently with evening emotion",
+      "status": "motion_ready",
+      "generation_metadata": {
+        "ken_burns_preset": "slow_zoom_in",
+        "keyframe_model": "@cf/black-forest-labs/flux-2-klein-4b",
+        "keyframe_seed": 204107
+      }
+    },
+    {
+      "id": 8,
+      "act": 3,
+      "title": "Dusk Windows",
+      "reason": "Capture the transition from public streets back to the warmth of family homes.",
+      "visual_description": "Medium shot of warm amber lights glowing inside neighborhood windows as deep blue twilight settles over a street.",
+      "image_prompt": "Medium vertical shot at dusk of a quiet Addis Ababa residential lane under a deep blue twilight sky, warm amber lamplight glowing through wooden windows, peaceful evening stillness, shallow depth of field, centered framing, no text.",
+      "motion_prompt": "Gentle downward pan from the twilight sky to the warm lit windows.",
+      "narration_am": "ምሽቱ ሲወርድ… የቤት መብራቶች በየሰፈሩ ይበራሉ።",
+      "subtitle_en": "When dusk settles in… warm home lights glow across every neighborhood.",
+      "target_duration": 8.5,
+      "measured_narration_duration": 5.81,
+      "final_shot_duration": 8.883,
+      "seed": 204108,
+      "music_cue": "Peaceful resolution, warm low strings",
+      "status": "motion_ready",
+      "generation_metadata": {
+        "ken_burns_preset": "pan_down_subtle",
+        "keyframe_model": "@cf/black-forest-labs/flux-2-klein-4b",
+        "keyframe_seed": 204108
+      }
+    },
+    {
+      "id": 9,
+      "act": 3,
+      "title": "City of Memory",
+      "reason": "Deliver the closing reflection on Addis Ababa as an enduring home across generations.",
+      "visual_description": "Wide night-fall overlook of Addis Ababa's warm city lights twinkling beneath a deep indigo highland sky.",
+      "image_prompt": "Wide vertical overlook at nightfall of Addis Ababa's warm golden city lights twinkling across the valley beneath a deep indigo highland sky, soft distant silhouettes of hills, serene and timeless documentary mood, centered composition, no text.",
+      "motion_prompt": "Very slow, tender zoom-out holding the warm lights of the city.",
+      "narration_am": "አዲስ አበባ ሆይ… ትናንትም ዛሬም፣ የሁላችንም ቤት ነሽ።",
+      "subtitle_en": "Oh, Addis Ababa… yesterday and today, you are home to us all.",
+      "target_duration": 9.0,
+      "measured_narration_duration": 5.55,
+      "final_shot_duration": 8.623,
+      "seed": 204109,
+      "music_cue": "Emotional culmination, gentle lingering acoustic chord fading to silence",
+      "status": "motion_ready",
+      "generation_metadata": {
+        "ken_burns_preset": "slow_zoom_out",
+        "keyframe_model": "@cf/black-forest-labs/flux-2-klein-4b",
+        "keyframe_seed": 204109
+      }
+    }
+  ]
+}

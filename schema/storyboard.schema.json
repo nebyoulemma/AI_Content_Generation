@@ -38,7 +38,6 @@
     "config": {
       "type": "object",
       "required": [
-        "shot_9_address_variant",
         "min_duration_seconds",
         "max_duration_seconds",
         "end_card_seconds",
@@ -46,6 +45,13 @@
         "narration_speed_limit"
       ],
       "properties": {
+        "narrator_voice": {
+          "type": "string",
+          "enum": ["male", "female", "neutral"]
+        },
+        "use_character_reference": {
+          "type": "boolean"
+        },
         "shot_9_address_variant": {
           "type": "string",
           "enum": ["male", "female", "neutral"]
@@ -100,7 +106,7 @@
         "type": "object",
         "required": ["shot_id", "original_am", "revised_am", "reason"],
         "properties": {
-          "shot_id": { "type": "integer", "minimum": 1 },
+          "shot_id": { "type": "integer", "minimum": 0 },
           "timestamp": { "type": "string" },
           "original_am": { "type": "string" },
           "revised_am": { "type": "string" },

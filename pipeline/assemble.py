@@ -10,7 +10,7 @@ from typing import Any
 
 from PIL import Image, ImageDraw, ImageFont
 
-from lib.config import ROOT_DIR, load_settings, load_storyboard
+from lib.config import ROOT_DIR, get_project_paths, load_settings, load_storyboard
 from lib.logging import get_logger, log_run
 from lib.media import get_media_info, run_ffmpeg
 from lib.validation import ExportValidationResult, validate_runtime_budget
@@ -236,16 +236,18 @@ def _validate_export(
     )
 
 
-def run_assemble() -> dict[str, Any]:
+def run_assemble(storyboard_path: Path | None = None) -> dict[str, Any]:
     """Assemble vertical and horizontal exports and validate both with ffprobe."""
     t0 = time.perf_counter()
     settings = load_settings()
-    storyboard = load_storyboard()
-    timings, timing_report = compute_timing_plan(storyboard, settings)
+    storyboard = load_storyboard(storyboard_path)
+    paths = get_project_paths(storyboard_path, title=storyboard["title"])
+    paths.ensure_dirs()
+    timings, timing_report = compute_timing_plan(storyboard, settings, narration_dir=paths.narration_dir)
     if not timing_report["valid"]:
         raise ValueError(f"Runtime budget invalid: {timing_report['message']}")
 
-    _, ass_path = generate_subtitle_files(storyboard, timings, settings)
+    _, ass_path = generate_subtitle_files(storyboard, timings, settings, output_dir=paths.subtitles_dir)
 
     vid_cfg = settings["video"]
     audio_cfg = settings["audio"]
@@ -255,12 +257,12 @@ def run_assemble() -> dict[str, Any]:
     end_card_sec = float(storyboard["config"]["end_card_seconds"])
     total_dur = float(timing_report["total_film_seconds"])
 
-    shots_dir = ROOT_DIR / "assets" / "shots"
-    score_path = ROOT_DIR / "assets" / "music" / "score.wav"
+    shots_dir = paths.shots_dir
+    score_path = paths.music_dir / "score.wav"
     if not score_path.exists():
         raise FileNotFoundError(f"Music score not found: {score_path}. Run music stage first.")
 
-    work_dir = ROOT_DIR / "outputs" / "previews" / "assembly_tmp"
+    work_dir = paths.previews_dir / "assembly_tmp"
     work_dir.mkdir(parents=True, exist_ok=True)
 
     # End card clip
@@ -335,7 +337,7 @@ def run_assemble() -> dict[str, Any]:
     )
 
     # Burn subtitles & export vertical master (1080x1920)
-    vert_out = ROOT_DIR / "outputs" / "vertical" / "a_mothers_journey_vertical.mp4"
+    vert_out = paths.vertical_dir / f"{paths.export_basename}_vertical.mp4"
     vert_out.parent.mkdir(parents=True, exist_ok=True)
     ass_escaped = str(ass_path).replace("\\", "/").replace(":", "\\:")
 
@@ -371,7 +373,7 @@ def run_assemble() -> dict[str, Any]:
     )
 
     # Export horizontal version (1920x1080)
-    horiz_out = ROOT_DIR / "outputs" / "horizontal" / "a_mothers_journey_horizontal.mp4"
+    horiz_out = paths.horizontal_dir / f"{paths.export_basename}_horizontal.mp4"
     horiz_out.parent.mkdir(parents=True, exist_ok=True)
     if h_mode == "crop":
         h_filter = f"scale={hw}:-2,crop={hw}:{hh},setsar=1"
@@ -436,7 +438,7 @@ def run_assemble() -> dict[str, Any]:
         "vertical": v_res.__dict__ | {"path": str(v_res.path)},
         "horizontal": h_res.__dict__ | {"path": str(h_res.path)},
     }
-    val_report_path = ROOT_DIR / "reports" / "export-validation.json"
+    val_report_path = paths.reports_dir / "export-validation.json"
     val_report_path.parent.mkdir(parents=True, exist_ok=True)
     val_report_path.write_text(json.dumps(report_data, indent=2), encoding="utf-8")
 
