@@ -1,0 +1,73 @@
+# Pipeline configuration for "A Mother's Journey" (The Heritage Short)
+
+providers:
+  gemini:
+    text_model: "gemini-2.5-flash"
+    tts_model: "gemini-2.5-flash-preview-tts"
+    fallback_tts_model: "gemini-3.8-flash-tts"
+    tts_voice_candidates:
+      - "Aoede"
+      - "Kore"
+      - "Leda"
+    tts_selected_voice: "Aoede"
+    tts_style_instruction: "Speak in a calm, warm, unhurried, reflective, intimate motherly tone in clear natural Amharic."
+  cloudflare:
+    # Preferred: @cf/black-forest-labs/flux-2-klein-4b or @cf/black-forest-labs/flux-1-schnell
+    # Verified via Cloudflare Workers AI models/search
+    image_model: "@cf/black-forest-labs/flux-2-klein-4b"
+    fallback_image_model: "@cf/black-forest-labs/flux-1-schnell"
+    num_steps: 4
+    width: 768
+    height: 1344
+    candidates_per_shot: 1
+    character_candidates: 4
+
+timing:
+  min_total_seconds: 60.0
+  max_total_seconds: 90.0
+  preferred_min_seconds: 78.0
+  preferred_max_seconds: 85.0
+  default_visual_padding_seconds: 0.75
+  min_visual_padding_seconds: 0.4
+  max_visual_padding_seconds: 1.5
+  narration_speed_limit: 1.08
+  end_card_seconds: 3.0
+  transition_fade_seconds: 0.35
+
+video:
+  width: 1080
+  height: 1920
+  horizontal_width: 1920
+  horizontal_height: 1080
+  horizontal_mode: "pillarbox"  # "pillarbox" (blurred bg) or "crop"
+  fps: 24
+  codec: "libx264"
+  crf: 18
+  preset: "medium"
+  pix_fmt: "yuv420p"
+
+audio:
+  codec: "aac"
+  bitrate: "192k"
+  sample_rate: 44100
+  target_lufs: -14.0
+  target_tp: -1.0
+  target_lra: 7.0
+  ducking:
+    threshold: 0.02
+    ratio: 6
+    attack_ms: 300
+    release_ms: 1500
+
+subtitles:
+  max_lines: 2
+  max_chars_per_line: 40
+  font_name: "Arial"
+  font_size: 44
+  margin_bottom: 140
+  margin_horizontal: 80
+
+retry:
+  max_attempts: 3
+  base_delay_seconds: 2.0
+  max_delay_seconds: 20.0

@@ -1,0 +1,205 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://heritage-short.local/schema/storyboard.schema.json",
+  "title": "Heritage Short Storyboard",
+  "description": "Single source of truth for the AI-generated short film 'A Mother's Journey'.",
+  "type": "object",
+  "required": [
+    "title",
+    "working_title",
+    "character_description",
+    "style_block",
+    "music_direction",
+    "config",
+    "shots"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "working_title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "character_description": {
+      "type": "string",
+      "minLength": 10
+    },
+    "style_block": {
+      "type": "string",
+      "minLength": 10
+    },
+    "music_direction": {
+      "type": "string",
+      "minLength": 10
+    },
+    "config": {
+      "type": "object",
+      "required": [
+        "shot_9_address_variant",
+        "min_duration_seconds",
+        "max_duration_seconds",
+        "end_card_seconds",
+        "end_card_text",
+        "narration_speed_limit"
+      ],
+      "properties": {
+        "shot_9_address_variant": {
+          "type": "string",
+          "enum": ["male", "female", "neutral"]
+        },
+        "shot_9_address_options": {
+          "type": "object",
+          "properties": {
+            "male": { "type": "string" },
+            "female": { "type": "string" },
+            "neutral": { "type": "string" }
+          }
+        },
+        "min_duration_seconds": {
+          "type": "number",
+          "minimum": 60,
+          "maximum": 90
+        },
+        "max_duration_seconds": {
+          "type": "number",
+          "minimum": 60,
+          "maximum": 90
+        },
+        "preferred_min_seconds": {
+          "type": "number",
+          "minimum": 60,
+          "maximum": 90
+        },
+        "preferred_max_seconds": {
+          "type": "number",
+          "minimum": 60,
+          "maximum": 90
+        },
+        "end_card_seconds": {
+          "type": "number",
+          "minimum": 1.5,
+          "maximum": 5.0
+        },
+        "end_card_text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "narration_speed_limit": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 1.08
+        }
+      }
+    },
+    "script_history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["shot_id", "original_am", "revised_am", "reason"],
+        "properties": {
+          "shot_id": { "type": "integer", "minimum": 1 },
+          "timestamp": { "type": "string" },
+          "original_am": { "type": "string" },
+          "revised_am": { "type": "string" },
+          "reason": { "type": "string" }
+        }
+      }
+    },
+    "shots": {
+      "type": "array",
+      "minItems": 9,
+      "maxItems": 9,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "act",
+          "title",
+          "reason",
+          "visual_description",
+          "image_prompt",
+          "motion_prompt",
+          "narration_am",
+          "subtitle_en",
+          "target_duration",
+          "measured_narration_duration",
+          "final_shot_duration",
+          "seed",
+          "music_cue",
+          "status",
+          "generation_metadata"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9
+          },
+          "act": {
+            "type": "integer",
+            "enum": [1, 2, 3]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "visual_description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "image_prompt": {
+            "type": "string",
+            "minLength": 10
+          },
+          "motion_prompt": {
+            "type": "string",
+            "minLength": 5
+          },
+          "narration_am": {
+            "type": "string",
+            "minLength": 1
+          },
+          "subtitle_en": {
+            "type": "string",
+            "minLength": 1
+          },
+          "target_duration": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 20
+          },
+          "measured_narration_duration": {
+            "type": ["number", "null"],
+            "minimum": 0
+          },
+          "final_shot_duration": {
+            "type": ["number", "null"],
+            "minimum": 0
+          },
+          "seed": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "music_cue": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "type": "string",
+            "enum": ["pending", "narrated", "keyframed", "motion_ready", "completed", "failed"]
+          },
+          "generation_metadata": {
+            "type": "object"
+          }
+        }
+      }
+    }
+  }
+}

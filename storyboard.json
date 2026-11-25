@@ -1,0 +1,231 @@
+{
+  "title": "A Mother's Journey",
+  "working_title": "The Heritage Short",
+  "character_description": "Ethiopian woman in her late twenties, visibly pregnant in her third trimester, warm brown skin, simple braided hairstyle, wearing a white cotton netela shawl with a colourful woven border over simple everyday clothing, natural understated appearance, calm and thoughtful expression.",
+  "style_block": "Warm natural light, soft film grain, muted earthy palette with warm ochre and terracotta accents, shallow depth of field, intimate documentary feel, Addis Ababa, photorealistic.",
+  "music_direction": "Warm, gentle, intimate instrumental score. Soft strings, subtle Ethiopian-inspired pentatonic texture, warm acoustic character, sparse arrangement, no vocals, no strong lead melody, slow and reflective. Gradually develops emotionally toward the final shot.",
+  "config": {
+    "shot_9_address_variant": "neutral",
+    "shot_9_address_options": {
+      "male": "አይዞህ ልጄ… ዓለምን ለመቀበል ገና ብዙ ጊዜ አለን። እኔ አለሁልህ።",
+      "female": "አይዞሽ ልጄ… ዓለምን ለመቀበል ገና ብዙ ጊዜ አለን። እኔ አለሁልሽ።",
+      "neutral": "ልጄ ሆይ… ዓለምን ለመቀበል ገና ብዙ ጊዜ አለን። እኔ አለሁ።"
+    },
+    "min_duration_seconds": 60,
+    "max_duration_seconds": 90,
+    "preferred_min_seconds": 78,
+    "preferred_max_seconds": 85,
+    "end_card_seconds": 3.0,
+    "end_card_text": "Made with AI",
+    "narration_speed_limit": 1.08
+  },
+  "script_history": [
+    {
+      "shot_id": 9,
+      "timestamp": "2026-11-25T19:38:00+03:00",
+      "original_am": "አይዞህ ልጄ… ዓለምን ለመቀበል ገና ብዙ ጊዜ አለን። እኔ አለሁልህ።",
+      "revised_am": "ልጄ ሆይ… ዓለምን ለመቀበል ገና ብዙ ጊዜ አለን። እኔ አለሁ።",
+      "reason": "Defaulting Shot 9 to gender-neutral address ('neutral') per creative specification."
+    }
+  ],
+  "shots": [
+    {
+      "id": 1,
+      "act": 1,
+      "title": "Two Hearts",
+      "reason": "Establish the emotional bond between mother and unborn child in quiet morning intimacy.",
+      "visual_description": "Close-up of the mother's hands resting on her pregnant belly in soft morning light.",
+      "image_prompt": "Close-up vertical portrait of an Ethiopian woman in her late twenties, visibly pregnant in her third trimester, warm brown skin, gentle hands resting protectively on her pregnant belly draped in a white cotton netela shawl with a colourful woven border, soft early morning sunlight filtering through a window, centered composition, low-face framing focusing on hands and silhouette, no text.",
+      "motion_prompt": "Very slow, gentle zoom-in toward the mother's hands resting on her belly.",
+      "narration_am": "ቀኑ ገና ሳይነጋ… ሁለት ልቦች በአንድነት ይመታሉ።",
+      "subtitle_en": "Before the day even wakes… two hearts beat as one.",
+      "target_duration": 8.0,
+      "measured_narration_duration": 5.57,
+      "final_shot_duration": 6.32,
+      "seed": 104101,
+      "music_cue": "Soft sparse acoustic strings, quiet dawn breathing",
+      "status": "motion_ready",
+      "generation_metadata": {
+        "ken_burns_preset": "slow_zoom_in",
+        "keyframe_model": "@cf/black-forest-labs/flux-2-klein-4b",
+        "keyframe_seed": 104101
+      }
+    },
+    {
+      "id": 2,
+      "act": 1,
+      "title": "The Beginning",
+      "reason": "Transition from private home interior to the threshold of the outside world.",
+      "visual_description": "Medium shot of the mother tying her netela by the doorway.",
+      "image_prompt": "Medium vertical shot of an Ethiopian woman in her late twenties, visibly pregnant in her third trimester, warm brown skin, simple braided hairstyle, tying a white cotton netela shawl with a colourful woven border over simple everyday clothing while standing by a wooden doorway in soft morning light, calm thoughtful expression, centered subject, no text.",
+      "motion_prompt": "Subtle gentle pan upward and slight zoom-in as she prepares at the doorway.",
+      "narration_am": "የዛሬው ጉዞ ከበር ይጀምራል—ለራሴ ሳይሆን፣ ገና ላላየሁት ልጄ።",
+      "subtitle_en": "Today's journey begins at the threshold, not for me, but for the child I have yet to meet.",
+      "target_duration": 8.0,
+      "measured_narration_duration": 6.13,
+      "final_shot_duration": 6.88,
+      "seed": 104102,
+      "music_cue": "Warm acoustic plucking enters gently",
+      "status": "motion_ready",
+      "generation_metadata": {
+        "ken_burns_preset": "pan_up_subtle",
+        "keyframe_model": "@cf/black-forest-labs/flux-2-klein-4b",
+        "keyframe_seed": 104102
+      }
+    },
+    {
+      "id": 3,
+      "act": 1,
+      "title": "Quiet Streets",
+      "reason": "Show the peaceful morning neighborhood of Addis Ababa and the sense of hope.",
+      "visual_description": "Wide tracking shot of the mother walking down a quiet morning street in Addis Ababa.",
+      "image_prompt": "Wide vertical shot of an Ethiopian woman in her late twenties, visibly pregnant in her third trimester, simple braided hair, wearing a white cotton netela shawl with colourful woven border over everyday dress, walking calmly down a quiet cobblestone morning street in Addis Ababa lined with eucalyptus trees and warm earthen walls, soft golden morning mist, centered figure, no text.",
+      "motion_prompt": "Gentle horizontal pan following her quiet morning walk along the street.",
+      "narration_am": "በጸጥታው ጎዳና ላይ የማደርገው እያንዳንዱ እርምጃ… ለነገ ተስፋ የተዘራ ነው።",
+      "subtitle_en": "Every step along the quiet street… is a seed planted for tomorrow's hope.",
+      "target_duration": 9.0,
+      "measured_narration_duration": 6.85,
+      "final_shot_duration": 7.6,
+      "seed": 104103,
+      "music_cue": "Ethiopian pentatonic texture softly blooms",
+      "status": "motion_ready",
+      "generation_metadata": {
+        "ken_burns_preset": "pan_right_gentle",
+        "keyframe_model": "@cf/black-forest-labs/flux-2-klein-4b",
+        "keyframe_seed": 104103
+      }
+    },
+    {
+      "id": 4,
+      "act": 2,
+      "title": "The City",
+      "reason": "Contrast the quiet morning with the bustling midday energy and her quiet resilience.",
+      "visual_description": "Low-angle medium shot of the mother navigating a busy Addis Ababa street or market with steady posture.",
+      "image_prompt": "Low-angle medium vertical shot of an Ethiopian woman in her late twenties, visibly pregnant in her third trimester, simple braided hairstyle, wearing a white cotton netela shawl with colourful woven border over simple everyday clothing, walking with steady dignified posture through a bustling Addis Ababa street market in warm afternoon light, softly blurred passersby in background, centered subject, no text.",
+      "motion_prompt": "Slow steady zoom-out revealing the surrounding warmth and movement of the street.",
+      "narration_am": "ቀኑ ሲገፋ ከተማዋ ትሞቃለች፤ ግርግሩም ይበዛል። እኔ ግን ቀስ ብዬ እጓዛለሁ።",
+      "subtitle_en": "As the day wears on, the city grows loud and hot. Still, I walk with steady grace.",
+      "target_duration": 9.0,
+      "measured_narration_duration": 6.81,
+      "final_shot_duration": 7.56,
+      "seed": 104104,
+      "music_cue": "Steady warm pulse, restrained strings",
+      "status": "motion_ready",
+      "generation_metadata": {
+        "ken_burns_preset": "slow_zoom_out",
+        "keyframe_model": "@cf/black-forest-labs/flux-2-klein-4b",
+        "keyframe_seed": 104104
+      }
+    },
+    {
+      "id": 5,
+      "act": 2,
+      "title": "Small Choices",
+      "reason": "Highlight everyday care and small sacrifices through tactile detail.",
+      "visual_description": "Insert close-up of the mother choosing fresh fruit at a roadside stall.",
+      "image_prompt": "Insert close-up vertical shot of an Ethiopian woman's warm brown hands emerging from the edge of a white cotton netela shawl with colourful woven border, carefully inspecting and choosing fresh ripe oranges and mangoes in a woven basket at an Addis Ababa roadside fruit stall, warm afternoon light, shallow depth of field, centered framing, no text.",
+      "motion_prompt": "Slow gentle zoom-in on her hands selecting the fresh fruit.",
+      "narration_am": "በእያንዳንዱ ምርጫ፣ በእያንዳንዱ ጥረት ውስጥ… የእናትነት ፍቅር ይኖራል።",
+      "subtitle_en": "In every small choice, in every quiet effort… lives a mother's devotion.",
+      "target_duration": 8.0,
+      "measured_narration_duration": 6.53,
+      "final_shot_duration": 7.28,
+      "seed": 104105,
+      "music_cue": "Warm acoustic sustain, tender intimacy",
+      "status": "motion_ready",
+      "generation_metadata": {
+        "ken_burns_preset": "slow_zoom_in",
+        "keyframe_model": "@cf/black-forest-labs/flux-2-klein-4b",
+        "keyframe_seed": 104105
+      }
+    },
+    {
+      "id": 6,
+      "act": 2,
+      "title": "A Moment of Rest",
+      "reason": "Acknowledge the physical weight of pregnancy and the quiet strength to continue.",
+      "visual_description": "Over-the-shoulder shot of the mother pausing in the shade and catching her breath.",
+      "image_prompt": "Over-the-shoulder vertical shot of an Ethiopian woman in her late twenties, visibly pregnant in her third trimester, simple braided hairstyle, wearing a white cotton netela shawl with colourful woven border, pausing in cool dappled shade against a weathered ochre wall on an Addis Ababa side street to catch her breath, calm thoughtful profile, centered framing, no text.",
+      "motion_prompt": "Very gentle horizontal drift left, holding on her quiet breath in the shade.",
+      "narration_am": "ድካሙ ቢከብድም፣ በጥላ ስር ትንሽ እረፍት ወስጄ… እንደገና እነሳለሁ።",
+      "subtitle_en": "Even when the weight feels heavy, I pause in the shade, catch my breath… and rise again.",
+      "target_duration": 8.0,
+      "measured_narration_duration": 6.57,
+      "final_shot_duration": 7.32,
+      "seed": 104106,
+      "music_cue": "Sparse reflective pause, soft string harmonic",
+      "status": "motion_ready",
+      "generation_metadata": {
+        "ken_burns_preset": "pan_left_gentle",
+        "keyframe_model": "@cf/black-forest-labs/flux-2-klein-4b",
+        "keyframe_seed": 104106
+      }
+    },
+    {
+      "id": 7,
+      "act": 3,
+      "title": "Golden Light",
+      "reason": "Mark the emotional shift toward evening relief and warmth.",
+      "visual_description": "Medium close-up of golden-hour light on the mother's face as she walks home.",
+      "image_prompt": "Medium close-up vertical portrait of an Ethiopian woman in her late twenties, visibly pregnant, warm brown skin, simple braided hairstyle, wearing a white cotton netela shawl with colourful woven border, warm golden-hour sunset light illuminating her calm serene face as she walks home in Addis Ababa, soft bokeh background, centered subject, no text.",
+      "motion_prompt": "Slow gentle zoom-in as golden light wraps her face.",
+      "narration_am": "ፀሐይ ስትጠልቅ፣ የቀኑ ድካም በወርቃማ ብርሃን ይታጠባል።",
+      "subtitle_en": "As the sun dips low, the day's exhaustion washes away in golden light.",
+      "target_duration": 8.0,
+      "measured_narration_duration": 6.13,
+      "final_shot_duration": 6.88,
+      "seed": 104107,
+      "music_cue": "Warm strings swell gently with golden emotion",
+      "status": "motion_ready",
+      "generation_metadata": {
+        "ken_burns_preset": "slow_zoom_in",
+        "keyframe_model": "@cf/black-forest-labs/flux-2-klein-4b",
+        "keyframe_seed": 104107
+      }
+    },
+    {
+      "id": 8,
+      "act": 3,
+      "title": "Home",
+      "reason": "Provide visual and emotional sanctuary as she returns home at dusk.",
+      "visual_description": "Wide shot of the mother entering the warm glow of her home at dusk.",
+      "image_prompt": "Wide vertical shot at dusk of an Ethiopian woman in her late twenties, visibly pregnant in her third trimester, wearing a white cotton netela shawl with colourful woven border, stepping through the open doorway into the warm amber lantern glow of her modest Addis Ababa home, peaceful evening blue-hour sky outside, centered composition, no text.",
+      "motion_prompt": "Gentle zoom-in toward the warm glowing doorway as she enters home.",
+      "narration_am": "ወደ ቤት ስመለስ፣ ሰላም ይቀበለኛል።",
+      "subtitle_en": "Returning home, peace welcomes me at the door.",
+      "target_duration": 8.0,
+      "measured_narration_duration": 3.81,
+      "final_shot_duration": 4.56,
+      "seed": 104108,
+      "music_cue": "Peaceful resolution, warm low strings",
+      "status": "motion_ready",
+      "generation_metadata": {
+        "ken_burns_preset": "pan_down_subtle",
+        "keyframe_model": "@cf/black-forest-labs/flux-2-klein-4b",
+        "keyframe_seed": 104108
+      }
+    },
+    {
+      "id": 9,
+      "act": 3,
+      "title": "A Promise",
+      "reason": "Deliver the intimate closing promise to her unborn child.",
+      "visual_description": "Close-up of the mother sitting down, placing her hand on her belly, and smiling softly.",
+      "image_prompt": "Close-up vertical portrait of an Ethiopian woman in her late twenties, visibly pregnant in her third trimester, warm brown skin, simple braided hairstyle, draped in a white cotton netela shawl with colourful woven border, seated in warm evening lamplight, one hand resting gently on her belly, smiling softly with quiet love and reassurance, centered framing, no text.",
+      "motion_prompt": "Very slow, tender zoom-out holding the warm evening embrace.",
+      "narration_am": "ልጄ ሆይ… ዓለምን ለመቀበል ገና ብዙ ጊዜ አለን። እኔ አለሁ።",
+      "subtitle_en": "Rest easy, my child… we still have time before you meet the world. I am right here.",
+      "target_duration": 9.0,
+      "measured_narration_duration": 5.28,
+      "final_shot_duration": 6.03,
+      "seed": 104109,
+      "music_cue": "Emotional culmination, gentle lingering chord fading to silence",
+      "status": "motion_ready",
+      "generation_metadata": {
+        "ken_burns_preset": "slow_zoom_out",
+        "keyframe_model": "@cf/black-forest-labs/flux-2-klein-4b",
+        "keyframe_seed": 104109
+      }
+    }
+  ]
+}

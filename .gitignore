@@ -1,0 +1,40 @@
+# Secrets and credentials
+.env
+.env.*
+!.env.example
+kaggle.json
+.kaggle/
+
+# Python virtual environments and caches
+.venv/
+.tools/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Pipeline caches and large temporary/generated media
+cache/
+assets/shots/*.mp4
+assets/character/*.png
+assets/keyframes/*.png
+assets/narration/*.wav
+assets/music/*.wav
+assets/music/*.mp3
+assets/music/*.mid
+assets/subtitles/*.ass
+assets/subtitles/*.srt
+outputs/
+*.mp4
+*.wav
+*.png
+*.jpg
+!assets/fonts/*
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

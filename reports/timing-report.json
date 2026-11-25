@@ -1,0 +1,95 @@
+{
+  "valid": true,
+  "message": "Total duration 63.43s is valid (60-90s).",
+  "total_narration_seconds": 53.68,
+  "total_shots_seconds": 60.43,
+  "end_card_seconds": 3.0,
+  "total_film_seconds": 63.43,
+  "bounds": {
+    "min": 60.0,
+    "max": 90.0
+  },
+  "shots": [
+    {
+      "id": 1,
+      "title": "Two Hearts",
+      "start": 0.0,
+      "end": 6.32,
+      "narration_duration": 5.57,
+      "visual_padding": 0.75,
+      "shot_duration": 6.32
+    },
+    {
+      "id": 2,
+      "title": "The Beginning",
+      "start": 6.32,
+      "end": 13.2,
+      "narration_duration": 6.13,
+      "visual_padding": 0.75,
+      "shot_duration": 6.88
+    },
+    {
+      "id": 3,
+      "title": "Quiet Streets",
+      "start": 13.2,
+      "end": 20.8,
+      "narration_duration": 6.85,
+      "visual_padding": 0.75,
+      "shot_duration": 7.6
+    },
+    {
+      "id": 4,
+      "title": "The City",
+      "start": 20.8,
+      "end": 28.36,
+      "narration_duration": 6.81,
+      "visual_padding": 0.75,
+      "shot_duration": 7.56
+    },
+    {
+      "id": 5,
+      "title": "Small Choices",
+      "start": 28.36,
+      "end": 35.64,
+      "narration_duration": 6.53,
+      "visual_padding": 0.75,
+      "shot_duration": 7.28
+    },
+    {
+      "id": 6,
+      "title": "A Moment of Rest",
+      "start": 35.64,
+      "end": 42.96,
+      "narration_duration": 6.57,
+      "visual_padding": 0.75,
+      "shot_duration": 7.32
+    },
+    {
+      "id": 7,
+      "title": "Golden Light",
+      "start": 42.96,
+      "end": 49.84,
+      "narration_duration": 6.13,
+      "visual_padding": 0.75,
+      "shot_duration": 6.88
+    },
+    {
+      "id": 8,
+      "title": "Home",
+      "start": 49.84,
+      "end": 54.4,
+      "narration_duration": 3.81,
+      "visual_padding": 0.75,
+      "shot_duration": 4.56
+    },
+    {
+      "id": 9,
+      "title": "A Promise",
+      "start": 54.4,
+      "end": 60.43,
+      "narration_duration": 5.28,
+      "visual_padding": 0.75,
+      "shot_duration": 6.03
+    }
+  ]
+}
