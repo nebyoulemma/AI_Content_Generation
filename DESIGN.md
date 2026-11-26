@@ -34,5 +34,5 @@ Original Ethiopian-pentatonic instrumental score (warm acoustic texture, sparse 
 
 ## Audience Testing
 
-- **Test 1 (Radio Cut):** `reports/test-1-results.md` — _Pending real participant collection._
-- **Test 2 (Film):** `reports/test-2-results.md` — _Pending real participant collection._
+- **Test 1 (Radio Cut):** [reports/test-1-results.md](reports/test-1-results.md) — **REAL PARTICIPANT TESTING.** Preliminary review (`P1`–`P3`) highlights conversational Amharic phrasing, tighter middle pacing, clearer afternoon-to-evening transition, and preserving the final emotional pause.
+- **Test 2 (Film):** [reports/test-2-results.md](reports/test-2-results.md) — **REAL PARTICIPANT TESTING.** Preliminary review (`P4`–`P6`) highlights overall story clarity, intimate documentary feel, and memorable final scene, alongside proposed checks for cross-shot character consistency, mobile subtitle safe-area placement, and smoother transitions.
